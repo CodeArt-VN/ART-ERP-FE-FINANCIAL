@@ -1,4 +1,4 @@
-import { AC_PostingPeriodProvider } from '../../../services/static/services.service';
+import { AC_PostingPeriodService } from '../../ACCOUNTANT/.services/ac-posting-period.service';
 import { Component, ViewChild } from '@angular/core';
 import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -23,7 +23,7 @@ export class PostingPeriodPage extends PageBase {
 		{ Code: 'Closed', Name: 'Closed' },
 	];
 	constructor(
-		public pageProvider: AC_PostingPeriodProvider,
+		public pageProvider: AC_PostingPeriodService,
 		public branchProvider: BRA_BranchProvider,
 		public modalController: ModalController,
 		public popoverCtrl: PopoverController,
@@ -72,9 +72,8 @@ export class PostingPeriodPage extends PageBase {
 				Ids: this.selectedItems.map((m) => m.Id),
 				Status: status.Code,
 			};
-			this.pageProvider.commonService
-				.connect('PUT', 'AC/PostingPeriod/ChangeStatus/', obj)
-				.toPromise()
+			this.pageProvider
+				.changeStatus(obj)
 				.then((result: any) => {
 					this.env.showMessage('Saved', 'success');
 					this.isPopoverStatusOpen = false;
