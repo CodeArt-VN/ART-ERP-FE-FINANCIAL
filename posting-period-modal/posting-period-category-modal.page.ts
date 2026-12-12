@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, ModalController, NavParams, LoadingController, AlertController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, NavParams, LoadingController, AlertController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -10,6 +10,7 @@ import { AC_PeriodCategoryProvider } from 'src/app/services/static/services.serv
 	selector: 'app-posting-period-category-modal',
 	templateUrl: './posting-period-category-modal.page.html',
 	styleUrls: ['./posting-period-category-modal.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PostingPeriodCategoryModalPage extends PageBase {
