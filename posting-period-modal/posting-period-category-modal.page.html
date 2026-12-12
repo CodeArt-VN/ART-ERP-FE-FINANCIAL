@@ -60,7 +60,9 @@
 		<div slot="start"></div>
 
 		<div slot="end">
-			<ion-button [strong]="true" *ngIf="pageConfig.canAdd" (click)="saveChange()" [disabled]="!formGroup.valid"> {{'Add' | translate}} </ion-button>
+			@if (pageConfig.canAdd) {
+			<ion-button [strong]="true" (click)="saveChange()" [disabled]="!formGroup.valid"> {{'Add' | translate}} </ion-button>
+			}
 			<ion-button fill="outline" color="warning" (click)="closeModal()"> {{'Cancel' | translate}} </ion-button>
 		</div>
 	</ion-toolbar>

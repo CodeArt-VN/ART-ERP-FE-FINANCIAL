@@ -1,5 +1,5 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { NavController, ModalController, NavParams, LoadingController, AlertController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, NavParams, LoadingController, AlertController, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { ActivatedRoute } from '@angular/router';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -11,6 +11,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-general-ledger-detail',
 	templateUrl: './general-ledger-detail.page.html',
 	styleUrls: ['./general-ledger-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class GeneralLedgerDetailPage extends PageBase {

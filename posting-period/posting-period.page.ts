@@ -1,6 +1,6 @@
 import { AC_PostingPeriodService } from '../../ACCOUNTANT/.services/ac-posting-period.service';
-import { Component, ViewChild } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BRA_BranchProvider } from 'src/app/services/static/services.service';
@@ -11,6 +11,7 @@ import { PostingPeriodCategoryModalPage } from '../posting-period-modal/posting-
 	selector: 'app-posting-period',
 	templateUrl: 'posting-period.page.html',
 	styleUrls: ['posting-period.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PostingPeriodPage extends PageBase {

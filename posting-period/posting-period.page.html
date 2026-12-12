@@ -11,9 +11,11 @@
 	<ion-refresher [disabled]="!pageConfig.refresher" [disabled]="!pageConfig.refresher" slot="fixed" (ionRefresh)="refresh($event)">
 		<ion-refresher-content></ion-refresher-content>
 	</ion-refresher>
-	<ion-fab *ngIf="pageConfig.isShowFeature" class="feature" vertical="top" horizontal="end" slot="fixed">
+	@if (pageConfig.isShowFeature) {
+	<ion-fab class="feature" vertical="top" horizontal="end" slot="fixed">
 		<div class="ion-padding"></div>
 	</ion-fab>
+	}
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 
 	<app-data-table
@@ -30,10 +32,10 @@
 	>
 		<datatable-column [checkbox]="true"></datatable-column>
 		<!-- <datatable-column class="col-id" name="Id" property="Id">
-			<ng-template let-i="row" datatable-cell-template>
-				<a [routerLink]="['/'+pageConfig.pageName+'/'+i.Id]">{{i.Id}}</a>
-			</ng-template>
-		</datatable-column> -->
+    <ng-template let-i="row" datatable-cell-template>
+      <a [routerLink]="['/'+pageConfig.pageName+'/'+i.Id]">{{i.Id}}</a>
+    </ng-template>
+  </datatable-column> -->
 		<datatable-column class="col-code" name="Code" property="Code"></datatable-column>
 		<datatable-column class="col-status" name="Status" property="Status"></datatable-column>
 
@@ -61,12 +63,16 @@
 								placeholder="{{ 'Status' | translate }}"
 							>
 								<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-									<div *ngIf="i">
+									@if (i) {
+									<div>
 										<div>
-											<span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span>
+											@for (l of i.levels; track l) {
+											<span>&nbsp;&nbsp;&nbsp;</span>
+											}
 											<ion-text [color]="i.Type == 'Company' ? 'primary' : 'dark'" [ngOptionHighlight]="search">{{ i.Name }}</ion-text>
 										</div>
 									</div>
+									}
 								</ng-template>
 							</ng-select>
 						</div>
@@ -79,5 +85,5 @@
 			</ion-content>
 		</ng-template>
 	</ion-popover>
-<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner"></app-page-message>
+	<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner"></app-page-message>
 </ion-content>
